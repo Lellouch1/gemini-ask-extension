@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Zeptat se Gemini",
+  "version": "2.0",
+  "description": "Označ text na stránce, klikni pravým tlačítkem a zeptej se Gemini (webová verze, bez API klíče).",
+  "permissions": ["contextMenus", "storage", "system.display", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://gemini.google.com/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "action": { "default_title": "Otevřít Gemini" }
+}
